@@ -1,0 +1,299 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:#f8fafc;
+overflow-x:hidden;
+}
+
+/* floating bubble dots */
+.bg-dots{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.bg-dots span{
+position:absolute;
+bottom:-50px;
+width:5px;
+height:5px;
+background:#14b8a6;
+border-radius:50%;
+opacity:.3;
+animation:float 25s linear infinite;
+}
+
+.bg-dots span:nth-child(1){left:10%;animation-delay:0s}
+.bg-dots span:nth-child(2){left:20%;animation-delay:2s}
+.bg-dots span:nth-child(3){left:30%;animation-delay:4s}
+.bg-dots span:nth-child(4){left:40%;animation-delay:6s}
+.bg-dots span:nth-child(5){left:50%;animation-delay:8s}
+.bg-dots span:nth-child(6){left:60%;animation-delay:10s}
+.bg-dots span:nth-child(7){left:70%;animation-delay:12s}
+.bg-dots span:nth-child(8){left:80%;animation-delay:14s}
+.bg-dots span:nth-child(9){left:90%;animation-delay:16s}
+.bg-dots span:nth-child(10){left:95%;animation-delay:18s}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(1);
+opacity:.2;
+}
+50%{
+opacity:.6;
+}
+100%{
+transform:translateY(-1200px) scale(1.4);
+opacity:0;
+}
+}
+
+/* navbar */
+.nav{
+display:flex;
+justify-content:space-between;
+padding:20px 80px;
+position:sticky;
+top:0;
+background:#0f172a;
+z-index:100;
+}
+
+.nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+.nav a{
+color:#5eead4;
+text-decoration:none;
+transition:.3s;
+}
+
+.nav a:hover{
+color:#14b8a6;
+}
+
+/* hero */
+.hero{
+padding:140px 120px;
+}
+
+.hero h1{
+font-size:60px;
+color:#14b8a6;
+}
+
+.hero h2{
+margin:10px 0;
+color:#5eead4;
+}
+
+.hero p{
+margin:15px 0;
+color:#cbd5e1;
+}
+
+/* buttons */
+.buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.primary{
+background:#14b8a6;
+padding:12px 24px;
+border-radius:30px;
+border:none;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.primary:hover{
+transform:translateY(-3px);
+}
+
+.secondary{
+border:1px solid #14b8a6;
+padding:12px 24px;
+border-radius:30px;
+color:#5eead4;
+text-decoration:none;
+transition:.3s;
+}
+
+.secondary:hover{
+background:#14b8a6;
+color:white;
+}
+
+/* scroll animation */
+.section{
+padding:80px 120px;
+opacity:0;
+transform:translateY(60px);
+transition:1s ease;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* cards */
+.card{
+background:#111827;
+padding:25px;
+border-radius:12px;
+border:1px solid rgba(20,184,166,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* project */
+.project-card{
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(20,184,166,.15);
+transition:.3s;
+background:#111827;
+}
+
+.project-card:hover{
+transform:translateY(-5px);
+}
+
+/* skills */
+.skills{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.skill{
+padding:20px;
+border-radius:12px;
+border:1px solid rgba(20,184,166,.15);
+transition:.3s;
+background:#111827;
+}
+
+.skill:hover{
+transform:translateY(-5px);
+}
+
+.skill-head{
+display:flex;
+justify-content:space-between;
+}
+
+.bar{
+height:6px;
+background:#0f172a;
+border:1px solid rgba(20,184,166,.2);
+margin-top:10px;
+border-radius:10px;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#14b8a6,#0f766e);
+border-radius:10px;
+}
+
+/* strengths */
+.label{
+color:#5eead4;
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.chips{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.chips div{
+padding:15px 25px;
+border-radius:40px;
+border:1px solid rgba(20,184,166,.2);
+transition:.3s;
+background:#111827;
+}
+
+.chips div:hover{
+transform:translateY(-5px);
+}
+
+/* modal */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+background:#111827;
+padding:30px;
+border-radius:20px;
+width:500px;
+border:1px solid rgba(20,184,166,.2);
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+
+/* responsive */
+@media(max-width:768px){
+
+.hero{
+padding:100px 20px;
+}
+
+.section{
+padding:60px 20px;
+}
+
+.skills{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.nav{
+padding:20px;
+}
+
+}
